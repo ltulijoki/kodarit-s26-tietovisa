@@ -118,3 +118,18 @@ header {
     background-color: aqua;
     color: black;
 }
+
+.answer-button.correct {
+    background-color: #00ff00;
+    border-color: #007700;
+}
+
+.answer-button.incorrect {
+    background-color: #ffaaaa;
+    border-color: #ff0000;
+}
+
+.answer-button.disabled {
+    background-color: #777777;
+    border-color: #000000;
+}

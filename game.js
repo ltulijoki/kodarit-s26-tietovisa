@@ -120,6 +120,26 @@ const showQuestion = (question, category) => {
   questionPanel.hidden = false
   questionCategory.textContent = category.name
   questionText.textContent = question.question
+  answersElement.innerHTML = ''
+
+  question.answers.forEach((answer, index) => {
+    const button = document.createElement('button')
+    button.className = 'answer-button'
+    button.textContent = answer
+    button.addEventListener('click', () => {
+      checkAnswer(index, question, category)
+    })
+    answersElement.appendChild(button)
+  })
+}
+
+const checkAnswer = (selectedIndex, question, category) => {
+  const isCorrect = selectedIndex === question.correctAnswer
+  if (isCorrect) {
+    console.log('Vastasit oikein')
+  } else {
+    console.log('Vastasit väärin')
+  }
 }
 
 dice.addEventListener("click", rollDice)
