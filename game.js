@@ -135,10 +135,17 @@ const showQuestion = (question, category) => {
 
 const checkAnswer = (selectedIndex, question, category) => {
   const isCorrect = selectedIndex === question.correctAnswer
+  const answerButtons = answersElement.querySelectorAll('.answer-button')
+  answerButtons.forEach(button => {
+    button.disabled = true
+  })
+  answerButtons[selectedIndex].classList.add(isCorrect ? 'correct' : 'incorrect')
+  answerButtons[question.correctAnswer].classList.add('correct')
   if (isCorrect) {
-    console.log('Vastasit oikein')
+    feedbackElement.textContent = 'Oikein! ' + question.explanation
   } else {
-    console.log('Vastasit väärin')
+    const correctAnswer = question.answers[question.correctAnswer]
+    feedbackElement.textContent = 'Väärin! Oikea vastaus oli ' + correctAnswer + '. ' + question.explanation
   }
 }
 
