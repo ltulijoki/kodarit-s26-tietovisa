@@ -7,6 +7,7 @@ const questionCategory = document.getElementById('question-category')
 const questionText = document.getElementById('question-text')
 const answersElement = document.getElementById('answers')
 const feedbackElement = document.getElementById('feedback')
+const playerCategoryCount = document.getElementById('player-category-count')
 
 const API_URL = 'https://oma-trivia-api-0f8ffa1eed2e.herokuapp.com/api/questions'
 
@@ -22,7 +23,8 @@ const CATEGORIES = [
 const gameState = {
   player: {
     name: 'Pelaaja',
-    position: 0
+    position: 0,
+    collectedCategories: new Set()
   }
 }
 
@@ -88,14 +90,22 @@ const movePlayer = async steps => {
 const getCategoryAtPosition = position => CATEGORIES[position % CATEGORIES.length]
 
 const updatePlayerCard = () => {
+  const player = gameState.player
+  playerCategoryCount.textContent = `${player.collectedCategories.size} / ${CATEGORIES.length}`
   playerCategories.innerHTML = ''
   CATEGORIES.forEach(category => {
     const chip = document.createElement('span')
     chip.className = 'category-chip'
     chip.dataset.category = category.id
     chip.textContent = category.name
+    if (player.collectedCategories.has(category.id)) {
+      chip.classList.add('collected')
+    }
     playerCategories.append(chip)
   })
+  if (player.collectedCategories.size === CATEGORIES.length) {
+    alert('Pelaaja voitti pelin, kun vastustajaa ei edes ollut.')
+  }
 }
 
 const fetchQuestion = async category => {
@@ -143,6 +153,8 @@ const checkAnswer = (selectedIndex, question, category) => {
   answerButtons[question.correctAnswer].classList.add('correct')
   if (isCorrect) {
     feedbackElement.textContent = 'Oikein! ' + question.explanation
+    gameState.player.collectedCategories.add(category.id)
+    updatePlayerCard()
   } else {
     const correctAnswer = question.answers[question.correctAnswer]
     feedbackElement.textContent = 'Väärin! Oikea vastaus oli ' + correctAnswer + '. ' + question.explanation
